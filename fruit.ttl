@@ -1,0 +1,46 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix :      <https://ngatran283.github.io/fruits#> .
+
+# ── class definitions ─────────────────────────────────────────
+:Fruit       rdf:type         owl:Class .
+:Apple       rdf:type         owl:Class .
+:Person      rdf:type         owl:Class .
+:Tree        rdf:type         owl:Class .
+# ── class hierarchy ───────────────────────────────────────────
+:Apple       rdfs:subClassOf  :Fruit .
+# ── property definition ───────────────────────────────────────
+:hasColor    rdf:type         owl:DatatypeProperty ;
+             rdfs:domain      :Fruit ;
+             rdfs:range       xsd:string .
+# ── class-level fact ──────────────────────────────────────────
+:Fruit       :hasColor        "Red"^^xsd:string .
+# ── individual ───────────────────────────────────────────────
+:FujiApple   rdf:type         :Apple ;
+             rdfs:label       "Fuji Apple"^^xsd:string .
+# ── inferred by reasoner (never written manually) ─────────────
+# :FujiApple  rdf:type    :Fruit          ← Apple subClassOf Fruit
+# :FujiApple  :hasColor   "Red"           ← inherited from :Fruit
+:owns     rdf:type  owl:ObjectProperty ;
+          rdfs:domain  :Person ;
+          rdfs:range   :Tree .
+
+:grows    rdf:type  owl:ObjectProperty ;
+          rdfs:domain  :Tree ;
+          rdfs:range   :Apple .
+
+:hasApple  rdf:type  owl:ObjectProperty ;
+           rdfs:domain  :Person ;
+           rdfs:range   :Apple .
+
+:hasApple  owl:propertyChainAxiom  ( :owns  :grows ) .
+
+# ── facts ──────────────────────────────────────────────────────
+:John      rdf:type  :Person .
+:MyTree    rdf:type  :Tree .
+:FujiApple rdf:type  :Apple .
+
+:John      :owns   :MyTree .
+:MyTree    :grows  :FujiApple .
